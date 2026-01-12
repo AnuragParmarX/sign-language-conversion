@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Translator</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sign Language to Voice</h1>
+            <p>Powered by MediaPipe & Gemini</p>
+        </header>
+
+        <section class="config-section">
+            <input type="password" id="apiKeyInput" placeholder="Enter Gemini API Key" />
+            <button id="startBtn">Start Camera</button>
+        </section>
+
+        <main class="main-content">
+            <div class="video-container">
+                <video id="inputVideo" playsinline></video>
+                <canvas id="outputCanvas"></canvas>
+                <div class="loading" id="loadingSpinner">Loading Model...</div>
+            </div>
+
+            <div class="output-panel">
+                <div class="status-box">
+                    <h3>Detected Gesture</h3>
+                    <div id="gestureOutput" class="output-text">Waiting...</div>
+                </div>
+                
+                <div class="status-box">
+                    <h3>Generated Sentence</h3>
+                    <div id="sentenceOutput" class="output-text secondary">...</div>
+                </div>
+
+                <div class="controls">
+                    <button id="speakBtn" disabled>
+                        🔊 Speak
+                    </button>
+                    <div class="auto-speak-toggle">
+                        <input type="checkbox" id="autoSpeak" checked>
+                        <label for="autoSpeak">Auto-Speak</label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
